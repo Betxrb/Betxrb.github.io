@@ -50,7 +50,7 @@ plugins:
   - jekyll-feed
   - jekyll-soopr-seo-tag
 
-  defaults:
+defaults:
   - scope:
       path: ""
       type: "pages"
@@ -62,4 +62,3 @@ plugins:
       type: "posts"
     values:
       layout: "post"
-
