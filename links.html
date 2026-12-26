@@ -13,7 +13,7 @@ permalink: /links/
     :root {
       --bg: #110d17;
       --card: #1b1424;
-      --card-top: #241a30;
+      --card-hover: #241a30;
       --border: #3a2b4d;
       --text: #f3e6f5;
       --muted: #c7a8d8;
@@ -94,7 +94,6 @@ permalink: /links/
       z-index: 1;
     }
 
-    /* Gorro superpuesto en esquina superior derecha, tipo filtro */
     .santa-hat {
       position: absolute;
       top: -16px;
@@ -126,72 +125,59 @@ permalink: /links/
     .links {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* ================= TARJETAS TIPO VENTANA CON NIEVE ================= */
-    .window-card {
+    /* ================= TARJETAS NORMALES ================= */
+    .card {
       position: relative;
       display: block;
       text-decoration: none;
       color: var(--text);
       background: linear-gradient(180deg, #1f1629 0%, var(--card) 100%);
       border: 1px solid var(--teal-soft);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.22), 0 0 0 rgba(125, 230, 216, 0);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      padding: 15px 16px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.22), 0 0 0 rgba(125, 230, 216, 0);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
 
-    .window-card:hover,
-    .window-card:focus-visible {
-      transform: translateY(-2px);
+    .card:hover,
+    .card:focus-visible {
+      background: linear-gradient(180deg, #271b35 0%, var(--card-hover) 100%);
       border-color: var(--teal);
-      box-shadow: 0 8px 0 rgba(0,0,0,0.25), 0 0 18px var(--teal-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0,0,0,0.25), 0 0 18px var(--teal-glow);
       outline: none;
     }
 
-    /* Barra superior tipo ventana */
-    .win-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      background: rgba(36, 26, 48, 0.95);
-      border-bottom: 1px dashed var(--teal-soft);
+    /* Nieve interior sutil */
+    .card-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      background-image:
+        radial-gradient(circle, var(--snow) 1.1px, transparent 1.5px),
+        radial-gradient(circle, var(--snow-teal) 0.9px, transparent 1.4px),
+        radial-gradient(circle, var(--snow) 0.8px, transparent 1.2px);
+      background-size: 44px 44px, 62px 62px, 78px 78px;
+      background-position: 4px 6px, 22px 18px, 12px 32px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.95));
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.95));
+      transition: opacity 0.25s ease;
     }
 
-    .win-dots {
-      display: inline-flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .win-dots i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: block;
-      background: var(--accent);
+    .card:hover .card-snow,
+    .card:focus-visible .card-snow {
       opacity: 0.85;
     }
-    .win-dots i:nth-child(2) { background: var(--accent-2); }
-    .win-dots i:nth-child(3) { background: var(--teal); }
 
-    .win-title {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Cuerpo de la ventana */
-    .win-body {
+    .card-inner {
       position: relative;
-      padding: 14px 16px 16px;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -199,33 +185,21 @@ permalink: /links/
       text-align: left;
     }
 
-    /* Nieve interior de la tarjeta */
-    .win-snow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.7;
-      background-image:
-        radial-gradient(circle, var(--snow) 1.2px, transparent 1.6px),
-        radial-gradient(circle, var(--snow-teal) 1px, transparent 1.5px),
-        radial-gradient(circle, var(--snow) 0.9px, transparent 1.3px);
-      background-size: 46px 46px, 64px 64px, 80px 80px;
-      background-position: 4px 6px, 22px 18px, 12px 34px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.95));
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.95));
-      transition: opacity 0.25s ease;
+    .star-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--teal);
+      flex-shrink: 0;
+      text-shadow: 0 0 6px rgba(125, 230, 216, 0.5);
+      transition: transform 0.3s ease;
     }
 
-    .window-card:hover .win-snow,
-    .window-card:focus-visible .win-snow {
-      opacity: 1;
+    .card:hover .star-icon,
+    .card:focus-visible .star-icon {
+      transform: translateY(-2px) rotate(12deg) scale(1.08);
     }
 
-    /* Ícono regalo */
     .gift-icon {
-      position: relative;
-      z-index: 1;
       font-size: 1.25rem;
       line-height: 1;
       flex-shrink: 0;
@@ -233,25 +207,22 @@ permalink: /links/
       transition: transform 0.3s ease;
     }
 
-    .window-card:hover .gift-icon,
-    .window-card:focus-visible .gift-icon {
+    .card:hover .gift-icon,
+    .card:focus-visible .gift-icon {
       transform: translateY(-2px) rotate(-6deg) scale(1.06);
     }
 
-    /* Contenido */
-    .gift-content {
-      position: relative;
-      z-index: 1;
+    .card-content {
       display: block;
     }
 
-    .gift-content strong {
+    .card-content strong {
       display: block;
       font-size: 1rem;
       letter-spacing: 0.03em;
     }
 
-    .gift-content small {
+    .card-content small {
       display: block;
       font-size: 0.78rem;
       color: var(--muted);
@@ -268,7 +239,8 @@ permalink: /links/
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .window-card,
+      .card,
+      .star-icon,
       .gift-icon {
         transition: none;
       }
@@ -293,135 +265,99 @@ permalink: /links/
     <p class="bio">signal received, meaning pending ✦<br>gaming · journaling · libros · crafts</p>
 
     <section class="links">
-      <a class="window-card" href="https://kick.com/betxrb" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">kick.com/betxrb</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://kick.com/betxrb" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Kick</strong>
             <small>Streams</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://www.twitch.tv/betxrb" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">twitch.tv/betxrb</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://www.twitch.tv/betxrb" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Twitch</strong>
             <small>Streams</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://betxrb.github.io" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">betxrb.github.io</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://betxrb.github.io" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>404: Still here</strong>
             <small>blog principal / archivo</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://betxrb.substack.com" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">betxrb.substack.com</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://betxrb.substack.com" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Substack</strong>
             <small>ensayos y escritura</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://betxrb.tumblr.com" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">betxrb.tumblr.com</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://betxrb.tumblr.com" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Tumblr</strong>
             <small>fragmentos y archivo visual</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://instagram.com/betxrb" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">instagram.com/betxrb</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://instagram.com/betxrb" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Instagram</strong>
             <small>@betxrb</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://www.youtube.com/@betxrb" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">youtube.com/@betxrb</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+      <a class="card" href="https://www.youtube.com/@betxrb" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
+          <span class="star-icon" aria-hidden="true">✦</span>
+          <span class="card-content">
             <strong>Youtube</strong>
             <small>Streams y videos</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://www.amazon.com.mx/hz/wishlist/ls/2CSUXIL4P723G?ref_=wl_share" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">amazon.com.mx — wishlist</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
+      <a class="card" href="https://www.amazon.com.mx/hz/wishlist/ls/2CSUXIL4P723G?ref_=wl_share" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
           <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+          <span class="card-content">
             <strong>Wishlist</strong>
             <small>Amazon México</small>
           </span>
         </span>
       </a>
 
-      <a class="window-card" href="https://www.amazon.com.mx/hz/wishlist/ls/30Y944PD0UN7M?ref_=wl_share" target="_blank" rel="noopener">
-        <span class="win-bar">
-          <span class="win-dots"><i></i><i></i><i></i></span>
-          <span class="win-title">amazon.com.mx — premium</span>
-        </span>
-        <span class="win-body">
-          <span class="win-snow" aria-hidden="true"></span>
+      <a class="card" href="https://www.amazon.com.mx/hz/wishlist/ls/30Y944PD0UN7M?ref_=wl_share" target="_blank" rel="noopener">
+        <span class="card-snow" aria-hidden="true"></span>
+        <span class="card-inner">
           <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span class="gift-content">
+          <span class="card-content">
             <strong>Premium Wishlist</strong>
             <small>Amazon México</small>
           </span>
