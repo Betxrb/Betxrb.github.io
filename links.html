@@ -31,13 +31,51 @@ permalink: /links/
       font-family: Georgia, "Times New Roman", serif;
       display: flex;
       justify-content: center;
-      padding: 40px 18px 60px;
+      padding: 56px 18px 60px;
+      overflow-x: hidden;
+    }
+
+    /* Canvas de nieve/estrellas detrás de todo */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Banner superior */
+    .seasonal-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(27, 20, 36, 0.88);
+      border-bottom: 1px dashed var(--border);
+      color: var(--muted);
+      backdrop-filter: blur(6px);
     }
 
     .wrap {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 460px;
       text-align: center;
+      margin-top: 24px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 14px;
     }
 
     .avatar {
@@ -47,7 +85,19 @@ permalink: /links/
       object-fit: cover;
       border: 2px solid var(--accent);
       box-shadow: 0 0 25px rgba(255, 158, 205, 0.25);
-      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* Gorro navideño */
+    .santa-hat {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      font-size: 1.9rem;
+      filter: drop-shadow(0 0 8px rgba(255, 158, 205, 0.7));
+      pointer-events: none;
+      user-select: none;
     }
 
     h1 {
@@ -67,35 +117,61 @@ permalink: /links/
     .links {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    a.card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Tarjetas regalo */
+    .gift-card {
+      position: relative;
+      display: block;
       text-decoration: none;
       color: var(--text);
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      transition: 0.2s ease;
+      padding: 15px 16px 14px;
+      overflow: hidden;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
-    a.card:hover {
+    .gift-card:hover,
+    .gift-card:focus-visible {
       background: var(--card-hover);
       border-color: var(--accent-2);
       transform: translateY(-2px);
+      outline: none;
     }
 
-    a.card strong {
+    .gift-lid {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-card:hover .gift-lid,
+    .gift-card:focus-visible .gift-lid {
+      transform: translateY(-12px) rotate(-10deg) scale(1.12);
+    }
+
+    .gift-content {
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gift-card:hover .gift-content,
+    .gift-card:focus-visible .gift-content {
+      transform: translateY(-2px);
+    }
+
+    .gift-content strong {
+      display: block;
       font-size: 1rem;
       letter-spacing: 0.03em;
     }
 
-    a.card span {
+    .gift-content small {
+      display: block;
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 3px;
@@ -108,58 +184,104 @@ permalink: /links/
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-card,
+      .gift-lid,
+      .gift-content {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <div class="seasonal-banner">
+    ❄ signal received, snow pending ✦ ❄
+  </div>
+
+  <canvas id="snow-canvas"></canvas>
+
   <main class="wrap">
-    <img class="avatar" src="/assets/images/favicon/favicon.png" alt="Betxrb">
+    <div class="avatar-wrap">
+      <img class="avatar" src="/assets/images/favicon/favicon.png" alt="Betxrb">
+      <span class="santa-hat" aria-hidden="true">🎅</span>
+    </div>
+
     <h1>404: still here</h1>
     <p class="bio">signal received, meaning pending ✦<br>gaming · journaling · libros · crafts</p>
 
     <section class="links">
-      <a class="card" href="https://kick.com/betxrb" target="_blank" rel="noopener">
-        <strong>Kick</strong>
-        <span>Streams</span>
-      </a>
-      
-      <a class="card" href="https://www.twitch.tv/betxrb" target="_blank" rel="noopener">
-        <strong>Twitch</strong>
-        <span>Streams</span>
-      </a>
-      
-      <a class="card" href="https://betxrb.github.io" target="_blank" rel="noopener">
-        <strong>404: Still here</strong>
-        <span>blog principal / archivo</span>
+      <a class="gift-card" href="https://kick.com/betxrb" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Kick</strong>
+          <small>Streams</small>
+        </span>
       </a>
 
-      <a class="card" href="https://betxrb.substack.com" target="_blank" rel="noopener">
-        <strong>Substack</strong>
-        <span>ensayos y escritura</span>
+      <a class="gift-card" href="https://www.twitch.tv/betxrb" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Twitch</strong>
+          <small>Streams</small>
+        </span>
       </a>
 
-      <a class="card" href="https://betxrb.tumblr.com" target="_blank" rel="noopener">
-        <strong>Tumblr</strong>
-        <span>fragmentos y archivo visual</span>
+      <a class="gift-card" href="https://betxrb.github.io" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>404: Still here</strong>
+          <small>blog principal / archivo</small>
+        </span>
       </a>
 
-      <a class="card" href="https://instagram.com/betxrb" target="_blank" rel="noopener">
-        <strong>Instagram</strong>
-        <span>@betxrb</span>
+      <a class="gift-card" href="https://betxrb.substack.com" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Substack</strong>
+          <small>ensayos y escritura</small>
+        </span>
       </a>
 
-      <a class="card" href="https://www.youtube.com/@betxrb" target="_blank" rel="noopener">
-        <strong>Youtube</strong>
-        <span>Streams y videos</span>
-      </a>
-      
-      <a class="card" href="https://www.amazon.com.mx/hz/wishlist/ls/2CSUXIL4P723G?ref_=wl_share" target="_blank" rel="noopener">
-        <strong>Wishlist</strong>
-        <span>Amazon México</span>
+      <a class="gift-card" href="https://betxrb.tumblr.com" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Tumblr</strong>
+          <small>fragmentos y archivo visual</small>
+        </span>
       </a>
 
-      <a class="card" href="https://www.amazon.com.mx/hz/wishlist/ls/30Y944PD0UN7M?ref_=wl_share" target="_blank" rel="noopener">
-        <strong>Premium Wishlist</strong>
-        <span>Amazon México</span>
+      <a class="gift-card" href="https://instagram.com/betxrb" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Instagram</strong>
+          <small>@betxrb</small>
+        </span>
+      </a>
+
+      <a class="gift-card" href="https://www.youtube.com/@betxrb" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Youtube</strong>
+          <small>Streams y videos</small>
+        </span>
+      </a>
+
+      <a class="gift-card" href="https://www.amazon.com.mx/hz/wishlist/ls/2CSUXIL4P723G?ref_=wl_share" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Wishlist</strong>
+          <small>Amazon México</small>
+        </span>
+      </a>
+
+      <a class="gift-card" href="https://www.amazon.com.mx/hz/wishlist/ls/30Y944PD0UN7M?ref_=wl_share" target="_blank" rel="noopener">
+        <span class="gift-lid" aria-hidden="true">🎁</span>
+        <span class="gift-content">
+          <strong>Premium Wishlist</strong>
+          <small>Amazon México</small>
+        </span>
       </a>
     </section>
 
@@ -167,5 +289,59 @@ permalink: /links/
       © Betx · 404: still here
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let flakes = [];
+      const colors = ['#ffffff', '#ff9ecd', '#b892ff', '#f3e6f5'];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function createFlakes() {
+        flakes = [];
+        const count = Math.min(80, Math.floor(window.innerWidth / 12));
+        for (let i = 0; i < count; i++) {
+          flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.6,
+            speed: Math.random() * 0.6 + 0.3,
+            drift: Math.random() * 0.4 - 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random() * 0.6 + 0.3
+          });
+        }
+      }
+      createFlakes();
+
+      function animate() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flakes.forEach(f => {
+          ctx.globalAlpha = f.alpha;
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          f.y += f.speed;
+          f.x += f.drift;
+
+          if (f.y > canvas.height) f.y = -10;
+          if (f.x < -10) f.x = canvas.width + 10;
+          if (f.x > canvas.width + 10) f.x = -10;
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+  </script>
 </body>
 </html>
