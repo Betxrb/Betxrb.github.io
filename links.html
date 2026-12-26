@@ -19,6 +19,9 @@ permalink: /links/
       --muted: #c7a8d8;
       --accent: #ff9ecd;
       --accent-2: #b892ff;
+      --teal: #7de6d8;
+      --teal-soft: rgba(125, 230, 216, 0.35);
+      --teal-glow: rgba(125, 230, 216, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -58,8 +61,8 @@ permalink: /links/
       letter-spacing: 0.12em;
       text-transform: uppercase;
       background: rgba(27, 20, 36, 0.88);
-      border-bottom: 1px dashed var(--border);
-      color: var(--muted);
+      border-bottom: 1px dashed var(--teal-soft);
+      color: var(--teal);
       backdrop-filter: blur(6px);
     }
 
@@ -84,7 +87,7 @@ permalink: /links/
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
-      box-shadow: 0 0 25px rgba(255, 158, 205, 0.25);
+      box-shadow: 0 0 25px var(--teal-glow), 0 0 10px rgba(255, 158, 205, 0.35);
       display: block;
     }
 
@@ -95,7 +98,7 @@ permalink: /links/
       left: 50%;
       transform: translateX(-50%) rotate(-8deg);
       font-size: 1.9rem;
-      filter: drop-shadow(0 0 8px rgba(255, 158, 205, 0.7));
+      filter: drop-shadow(0 0 8px var(--teal));
       pointer-events: none;
       user-select: none;
     }
@@ -127,18 +130,20 @@ permalink: /links/
       text-decoration: none;
       color: var(--text);
       background: var(--card);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--teal-soft);
       border-radius: 14px;
       padding: 15px 16px 14px;
       overflow: hidden;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 0 0 rgba(125, 230, 216, 0);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .gift-card:hover,
     .gift-card:focus-visible {
       background: var(--card-hover);
-      border-color: var(--accent-2);
+      border-color: var(--teal);
       transform: translateY(-2px);
+      box-shadow: 0 0 18px var(--teal-glow), 0 0 6px rgba(125, 230, 216, 0.25);
       outline: none;
     }
 
@@ -146,12 +151,13 @@ permalink: /links/
       display: block;
       font-size: 1.35rem;
       margin-bottom: 4px;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
     }
 
     .gift-card:hover .gift-lid,
     .gift-card:focus-visible .gift-lid {
       transform: translateY(-12px) rotate(-10deg) scale(1.12);
+      filter: drop-shadow(0 0 6px var(--teal));
     }
 
     .gift-content {
@@ -181,7 +187,8 @@ permalink: /links/
     .footer {
       margin-top: 28px;
       font-size: 0.75rem;
-      color: var(--muted);
+      color: var(--teal);
+      opacity: 0.85;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -295,7 +302,8 @@ permalink: /links/
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
       let flakes = [];
-      const colors = ['#ffffff', '#ff9ecd', '#b892ff', '#f3e6f5'];
+      // Paleta pastel con teal incluido
+      const colors = ['#ffffff', '#ff9ecd', '#b892ff', '#f3e6f5', '#7de6d8'];
 
       function resize() {
         canvas.width = window.innerWidth;
